@@ -228,7 +228,9 @@ page with code or AI" post (`ONLY=post`), and draws its cover. It edits the
 sample company's careers page code as it goes, using the redesign in
 `scripts/fixtures/careers-page-redesign/` (made by Claude on claude.ai), then
 puts the code back. The post's two claude.ai screenshots were taken by hand,
-and the reply was padded like the MCP post's (below).
+and the reply was padded like the MCP post's (below). The reply was taken
+when the sample company was Northwind Labs, so its one mention of the name
+was edited to Fieldnote Labs afterwards.
 
 The "How to manage hiring from Claude with MCP" post's Emploist screenshots
 and cover come from the script too (`ONLY=mcp-post`). Start the app with
