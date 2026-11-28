@@ -21,6 +21,10 @@
 //                  redraws the posts' covers from their saved shots
 //   MCP_URL        the app's MCP_URL, for "mcp-post"
 //                                     (default https://mcp.emploist.com)
+//   NOW            a time to fix the browser's clock at, e.g.
+//                  2026-11-21T22:23+05:30, so times like "5 days ago" read
+//                  as they did then: to retake a shot after a small design
+//                  change from the sample data seeded for the others
 
 import { execFile } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
@@ -39,6 +43,7 @@ const CAREERS_URL = process.env.CAREERS_URL ?? "http://fieldnote.localhost:3000"
 const EMAIL = process.env.SIGN_IN_EMAIL ?? "alex@example.com";
 const JOB_TITLE = process.env.JOB_TITLE ?? "Senior Product Designer";
 const ONLY = process.env.ONLY?.split(",").map((name) => name.trim());
+const NOW = process.env.NOW ? new Date(process.env.NOW) : null;
 
 const AUTH_FILE = new URL("../.auth/screenshots.json", import.meta.url);
 const OUT_DIR = new URL("../src/assets/screenshots/", import.meta.url);
@@ -908,6 +913,7 @@ async function captureShot(shot, storageState) {
       deviceScaleFactor: SCALE,
       reducedMotion: "reduce",
     });
+    if (NOW) await context.clock.setFixedTime(NOW);
     const page = await context.newPage();
     if (shot.url) {
       await page.goto(shot.url);

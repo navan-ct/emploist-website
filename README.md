@@ -214,7 +214,10 @@ locally with its sample data. When the app's interface changes, take them again:
    app prints in its server log. The session is saved in `.auth/` (ignored by
    Git) so later runs skip this until it expires. To take only some shots, list
    them: `ONLY=match,comments node scripts/screenshots.mjs`. `ONLY=covers`
-   only redraws the two blog posts' covers from their saved shots.
+   only redraws the two blog posts' covers from their saved shots. To
+   retake a shot after a small design change without seeding again, set
+   `NOW` to when the others were taken (`NOW=2026-11-21T22:23+05:30`), so
+   times like "5 days ago" read as they do in the rest.
 
 Each shot is taken at 2x in the app's light theme, except `careers-code`, which
 is taken in the dark theme for the dark "Design in code" section. The site
