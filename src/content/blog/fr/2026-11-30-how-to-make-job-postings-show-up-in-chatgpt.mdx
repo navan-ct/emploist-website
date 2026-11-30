@@ -1,0 +1,133 @@
+---
+title: "Comment faire apparaître vos offres d’emploi dans ChatGPT"
+description: "Améliorez la visibilité de vos offres dans ChatGPT avec données structurées, job boards, optimisation du site, indexation et recherche IA."
+pubDate: 2026-11-30
+author: "Mighil Puthukkudy"
+image: ../images/how-to-make-job-postings-show-up-in-chatgpt/cover.webp
+imageAlt: "Quelqu’un qui travaille sur un ordinateur portable à un bureau en bois, avec un carnet et un café à côté."
+tags: ["Assistants IA", "Guides", "ChatGPT", "Page carrière"]
+---
+
+Les candidats demandent à ChatGPT qui recrute pour des postes comme le vôtre. Ils utilisent aussi Google et les job boards. Pour que votre page carrière soit utile dans une réponse de recherche IA, un assistant doit pouvoir la découvrir, la récupérer et la comprendre.
+
+La plupart des pages carrière ont été conçues pour des humains qui cliquent, ou pour un flux que LinkedIn et Indeed comprennent déjà. Cette configuration ne laisse pas toujours une page propre pour un crawler. Ce guide couvre ce qu’une petite équipe peut contrôler : le site, les données structurées JobPosting, les intégrations job boards et les signaux d’indexation. Aucun d’eux ne garantit une apparition ou un classement dans ChatGPT, Google ou un autre produit de recherche IA.
+
+## Ce que « apparaître » veut vraiment dire
+
+ChatGPT peut faire remonter une offre de plusieurs façons :
+
+1. **Des réponses de type recherche**, quand le crawler de recherche d’OpenAI a indexé une page publique et que le modèle la cite.
+2. **Un utilisateur colle l’URL de votre page carrière** dans le chat et demande ce qui est ouvert.
+3. **Un outil connecté** (un plugin ou un serveur MCP) qui lit les offres depuis votre ATS sous la session de quelqu’un.
+
+Cet article se concentre sur (1) et (2) : des pages publiques qu’un assistant peut décrire avec précision. Gérer le recrutement depuis ChatGPT avec le MCP d’Emploist est une autre voie. Voir [Meilleurs plugins ChatGPT pour les responsables RH](/fr/blog/top-chatgpt-plugins-for-hr-managers/) si c’est ce dont vous avez besoin.
+
+OpenAI documente un crawler de recherche appelé **OAI-SearchBot**. L’autoriser dans `robots.txt` permet à votre site d’apparaître dans les fonctions de recherche de ChatGPT. Le bloquer (ou bloquer tous les bots) empêche ce crawler d’indexer vos pages, même si elles s’affichent correctement dans un navigateur. GPTBot est un agent distinct, utilisé pour l’entraînement des modèles, pas pour la visibilité en recherche. Traitez-les comme des interrupteurs différents.
+
+Aucune checklist ne peut promettre que ChatGPT citera votre entreprise demain. L’accès au crawl et un contenu lisible sont ce que vous contrôlez.
+
+## 1. Donnez à chaque offre sa propre URL
+
+Les assistants et les moteurs de recherche ont besoin d’une adresse stable par offre. Un index carrière seul ne suffit pas si le détail n’apparaît qu’après un clic qui ne change jamais l’URL.
+
+À éviter :
+
+- Les routes uniquement en hash comme `/careers#job-12` sans vraie page derrière
+- Les offres qui n’existent que dans un tableau de bord connecté
+- Les listes en défilement infini où l’offre n’obtient jamais son propre lien
+
+À préférer :
+
+- `/careers/senior-product-designer/` (ou l’URL publique de l’offre dans votre ATS)
+- Un titre et un lieu dans le `<title>` HTML et un `h1` clair
+- Un lien partageable que vous pouvez coller dans Slack sans expliquer comment l’ouvrir
+
+Si votre page carrière est une single-page app qui ne charge le texte de l’offre qu’après l’exécution de JavaScript, partez du principe que beaucoup de crawlers IA verront une coquille vide. Mettez la description dans le HTML envoyé par le serveur, ou utilisez un hébergeur qui pré-rend ces routes.
+
+## 2. Rédigez l’offre comme si un humain allait la citer
+
+ChatGPT paraphrase. Une rédaction vague devient encore plus vague dans la réponse.
+
+Sur chaque page d’offre, rendez ces éléments faciles à trouver dans le texte visible (pas seulement dans un PDF) :
+
+- Le titre du poste que les gens recherchent vraiment
+- Le lieu, les règles remote ou hybride, et le fuseau horaire si cela compte pour vous
+- Ce que la personne fera dans les 90 premiers jours
+- Les compétences indispensables vs les atouts souhaités
+- Comment postuler (formulaire, e-mail ou ATS externe)
+- Le type de contrat (temps plein, freelance) et, quand vous pouvez le partager, la fourchette de rémunération
+
+Évitez le bourrage de mots-clés. Une page claire vaut mieux que trois doublons maigres du même poste.
+
+## 3. Ajoutez les données structurées JobPosting
+
+[schema.org JobPosting](https://schema.org/JobPosting) est un bloc JSON-LD (ou microdonnées) sur la page de l’offre. Google le documente pour [Google for Jobs](https://developers.google.com/search/docs/appearance/structured-data/job-posting). La recherche ChatGPT ne publie pas de règle « JobPosting obligatoire » comme Google, donc l’ajouter n’est pas une promesse de visibilité en recherche IA. Le balisage donne toutefois aux parseurs un ensemble de faits clair : titre, employeur, lieu, dates et description.
+
+Au minimum, alignez-vous sur ce que Google demande quand vous le pouvez :
+
+- `title`, `description`, `datePosted`
+- `hiringOrganization` avec le nom de votre entreprise
+- `jobLocation` (ou un signal remote clair)
+- `validThrough` quand le poste ferme, et retirez ou mettez à jour la page quand il est pourvu
+
+Validez avec le Rich Results Test de Google avant de célébrer. Un JSON cassé, c’est comme pas de balisage.
+
+Si vous utilisez Emploist, les pages d’offres publiques sont conçues pour être liées et lues seules. Gardez titres et lieux exacts dans le produit pour que la page et le balisage restent alignés.
+
+## 4. Aidez les crawlers à trouver et indexer chaque offre
+
+Ouvrez votre `robots.txt` et cherchez des règles `Disallow: /` trop larges, ou des blocages sur `/careers`. Pour la recherche ChatGPT en particulier, autorisez **OAI-SearchBot**, sauf si vous avez une raison de rester hors de ces réponses.
+
+Vérifiez aussi :
+
+- Pas de `noindex` sur les pages d’offres en ligne
+- HTTPS, des réponses assez rapides, et pas de modèles soft-404 vides
+- Un sitemap XML qui liste les URL d’offres, mis à jour quand vous publiez ou fermez des postes
+- Des balises canonical pour que la même offre ne rivalise pas avec cinq copies UTM
+
+Après publication, ouvrez l’URL de l’offre en navigation privée et avec un simple curl ou un « afficher le code source ». Si vous ne voyez pas la description sans vous connecter, la plupart des bots non plus.
+
+## 5. Utilisez les job boards sans en faire votre seule copie
+
+Indeed, LinkedIn et les boards de niche envoient encore des candidats. Beaucoup d’équipes passent par une intégration ATS ou un flux pour envoyer la même offre à plusieurs boards. C’est bien, mais vérifiez que titres, lieux, dates de clôture et URL de candidature restent cohérents partout.
+
+Gardez une page publique **canonique** sur votre domaine comme source de vérité. Quand un board demande une URL de candidature, pointez vers cette page (ou une redirection trackée qui y atterrit). Si le board héberge la seule description complète, ChatGPT peut citer le board à votre place, ou vous manquer quand l’annonce expire de leur côté et que votre site n’a jamais eu le texte.
+
+Un hub carrière court qui relie chaque poste ouvert aide les humains comme les assistants à voir tout le tableau en un seul endroit.
+
+## 6. Gardez l’index honnête
+
+Les offres périmées font chuter la confiance très vite. Quand quelqu’un demande « qui recrute pour X à Berlin » et que votre poste fermé apparaît encore comme ouvert, vous perdez son temps et le vôtre.
+
+Des habitudes qui aident :
+
+- Retirez ou marquez comme pourvus les postes le jour même où vous embauchez
+- Mettez à jour `validThrough` et le lastmod du sitemap quand quelque chose change
+- Évitez de republier la même URL avec un nouveau titre sans changement clair du poste
+- Pour Google, l’[Indexing API](https://developers.google.com/search/apis/indexing-api/v3/quickstart) peut accélérer le re-crawl des URL d’offres. ChatGPT n’offre pas d’API publique équivalente pour pousser la recherche. Des pages propres et des crawlers autorisés restent le levier.
+
+## Checklist rapide
+
+| Vérification | Pourquoi ça compte |
+| --- | --- |
+| URL unique par offre | Quelque chose à citer et à revisiter |
+| Description dans le HTML serveur | Les crawlers de recherche IA sautent souvent le rendu client seul |
+| Titre, lieu et parcours de candidature clairs | Des réponses exactes, moins de paraphrases fausses |
+| JobPosting JSON-LD valide | Des faits structurés pour Google et d’autres parseurs |
+| OAI-SearchBot autorisé | Opt-in pour le crawl de recherche ChatGPT |
+| Sitemap qui inclut les offres | Découverte quand vous publiez ou fermez |
+| Postes pourvus retirés | Arrête les réponses obsolètes |
+| Liens de candidature des boards vers vous | Votre page reste la source à jour |
+
+## Ce qu’il ne faut pas faire
+
+- Acheter des packs « apparaître dans ChatGPT » qui n’expliquent ni les crawlers ni le balisage
+- Bourrer des blocs de mots-clés cachés ou de faux lieux
+- Mettre la seule description de l’offre derrière un formulaire de lead ou une connexion
+- Supposer que l’éligibilité à Google for Jobs égale la visibilité ChatGPT (produits différents, bots différents)
+
+## Prochaine étape
+
+Choisissez un poste ouvert. Ouvrez son URL publique en fenêtre privée, confirmez que la description complète est dans le code source de la page, et lancez le Rich Results Test si vous avez ajouté le balisage JobPosting. Puis vérifiez `robots.txt` pour OAI-SearchBot.
+
+Si vous avez encore besoin d’une page carrière qui publie chaque offre sur son propre lien, [démarrez un essai gratuit Emploist](https://app.emploist.com/sign-in) et publiez le poste là. Demandez à ChatGPT ce qu’il sait de cette URL une fois qu’elle est en ligne, et corrigez d’abord ce qu’il se trompe dans la page source.

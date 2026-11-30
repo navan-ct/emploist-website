@@ -1,0 +1,133 @@
+---
+title: "How to Make Job Postings Show Up in ChatGPT"
+description: "Learn how to improve job post visibility in ChatGPT with structured data, job board integrations, website optimization, indexing, and AI search basics."
+pubDate: 2026-11-30
+author: "Mighil Puthukkudy"
+image: ./images/how-to-make-job-postings-show-up-in-chatgpt/cover.webp
+imageAlt: "Someone working on a laptop at a wooden desk, with a notebook and coffee nearby."
+tags: ["AI assistants", "Guides", "ChatGPT", "Careers page"]
+---
+
+Candidates ask ChatGPT who's hiring for roles like yours. They still use Google and job boards too. For your own careers page to be useful in an AI search answer, an assistant needs to discover, fetch, and understand it.
+
+Most careers pages were built for people clicking around, or for a feed that LinkedIn and Indeed already understand. That setup does not always leave a clean page for a crawler. This guide covers the parts a small team can control: the website, JobPosting structured data, job board integrations, and indexing signals. None of them guarantees a listing or position in ChatGPT, Google, or another AI search product.
+
+## What "showing up" actually means
+
+ChatGPT can surface a job in a few ways:
+
+1. **Search-style answers**, when OpenAI's search crawler has indexed a public page and the model cites it.
+2. **A user pastes your careers URL** into the chat and asks what is open.
+3. **A connected tool** (a plugin or MCP server) that reads jobs from your ATS under someone's login.
+
+This post focuses on (1) and (2): public pages that an assistant can describe accurately. Managing hiring from ChatGPT with Emploist's MCP is a different path. See [Top ChatGPT plugins for HR managers](/blog/top-chatgpt-plugins-for-hr-managers/) if that is what you need.
+
+OpenAI documents a search crawler called **OAI-SearchBot**. Allowing it in `robots.txt` lets your site appear in ChatGPT search features. Blocking it (or blocking all bots) prevents that crawler from indexing your pages, even if they look fine in a browser. GPTBot is a separate agent used for model training, not for search visibility. Treat them as different switches.
+
+No checklist can promise that ChatGPT will name your company tomorrow. Crawl access and readable content are the parts you control.
+
+## 1. Give every job its own URL
+
+Assistants and search engines need a stable address per posting. A careers index alone is not enough if the detail only appears after a click that never changes the URL.
+
+Avoid:
+
+- Hash-only routes like `/careers#job-12` with no real page behind them
+- Jobs that exist only inside a logged-in dashboard
+- Infinite scroll lists where the posting never gets its own link
+
+Prefer:
+
+- `/careers/senior-product-designer/` (or your ATS's public job URL)
+- A title and location in the HTML `<title>` and a clear `h1`
+- A shareable link you can put in Slack without explaining how to open it
+
+If your careers page is a single-page app that loads job text only after JavaScript runs, assume many AI crawlers will see an empty shell. Put the description in the HTML the server sends, or use a host that pre-renders those routes.
+
+## 2. Write the posting like a human will quote it
+
+ChatGPT paraphrases. Vague copy becomes vaguer in the answer.
+
+On each job page, make these easy to find in the visible text (not only in a PDF):
+
+- Job title people actually search for
+- Location, remote or hybrid rules, and time zone if you care
+- What the person will do in the first 90 days
+- Must-have skills vs nice-to-haves
+- How to apply (form, email, or external ATS)
+- Employment type (full-time, contract) and, when you can share it, pay range
+
+Skip keyword stuffing. One clear page beats three thin duplicates of the same role.
+
+## 3. Add JobPosting structured data
+
+[schema.org JobPosting](https://schema.org/JobPosting) is a JSON-LD (or microdata) block on the job page. Google documents it for [Google for Jobs](https://developers.google.com/search/docs/appearance/structured-data/job-posting). ChatGPT search does not publish a "JobPosting required" rule the way Google does, so adding it is not a promise of AI search visibility. The markup does give parsers a clear set of facts: title, employer, location, dates, and description.
+
+At minimum, match what Google asks for when you can:
+
+- `title`, `description`, `datePosted`
+- `hiringOrganization` with your company name
+- `jobLocation` (or a clear remote signal)
+- `validThrough` when the role closes, and remove or update the page when it fills
+
+Validate with Google's Rich Results Test before you celebrate. Broken JSON is the same as no markup.
+
+If you use Emploist, public job pages are meant to be linked and read on their own. Keep titles and locations accurate in the product so the page and any markup stay aligned.
+
+## 4. Help crawlers find and index each job
+
+Open your `robots.txt` and look for blanket `Disallow: /` rules, or blocks on `/careers`. For ChatGPT search specifically, allow **OAI-SearchBot** unless you have a reason to stay out of those answers.
+
+Also check:
+
+- No `noindex` on live job pages
+- HTTPS, fast enough responses, and no soft-404 empty templates
+- An XML sitemap that lists job URLs, updated when you publish or close roles
+- Canonical tags so the same job is not competing with five UTM copies
+
+After you publish, fetch the job URL in an incognito window and in a simple curl or "view source" check. If you cannot see the description without logging in, neither can most bots.
+
+## 5. Use job boards without making them your only copy
+
+Indeed, LinkedIn, and niche boards still send applicants. Many teams use an ATS integration or feed to send the same posting to several boards. That is fine, but check that titles, locations, closing dates, and apply URLs stay consistent everywhere.
+
+Keep one **canonical** public page on your domain as the source of truth. When boards ask for an apply URL, point at that page (or a tracked redirect that lands there). If the board hosts the only full description, ChatGPT may cite the board instead of you, or miss you when the listing expires on their side and your site never had the text.
+
+A short company careers hub that links every open role helps both humans and assistants see the full slate in one place.
+
+## 6. Keep the index honest
+
+Stale postings hurt trust fast. When someone asks "who is hiring for X in Berlin" and your closed role still reads as open, you waste their time and yours.
+
+Habits that help:
+
+- Take down or mark filled roles the same day you hire
+- Update `validThrough` and sitemap lastmod when something changes
+- Avoid republishing the same URL with a new title without a clear change in the role
+- For Google, the [Indexing API](https://developers.google.com/search/apis/indexing-api/v3/quickstart) can speed recrawls of job URLs. ChatGPT does not offer an equivalent public push API for search. Clean pages and allowed crawlers are still the lever.
+
+## Quick checklist
+
+| Check | Why it matters |
+| --- | --- |
+| Unique URL per job | Something to cite and revisit |
+| Description in server HTML | AI search crawlers often skip client-only render |
+| Clear title, location, apply path | Accurate answers, fewer wrong paraphrases |
+| JobPosting JSON-LD valid | Structured facts for Google and other parsers |
+| OAI-SearchBot allowed | Opt-in for ChatGPT search crawling |
+| Sitemap includes jobs | Discovery when you publish or close |
+| Filled roles removed | Stops outdated answers |
+| Board apply links back to you | Your page stays the live source |
+
+## What not to do
+
+- Buying "get listed in ChatGPT" packages that cannot explain crawlers or markup
+- Stuffing hidden keyword blocks or fake locations
+- Gating the only job description behind a lead form or login
+- Assuming Google for Jobs eligibility equals ChatGPT visibility (different products, different bots)
+
+## Next step
+
+Pick one open role. Open its public URL in a private window, confirm the full description is in the page source, and run the Rich Results Test if you added JobPosting markup. Then check `robots.txt` for OAI-SearchBot.
+
+If you still need a careers page that publishes each job on its own link, [start a free Emploist trial](https://app.emploist.com/sign-in) and post the role there. Ask ChatGPT about that URL once it is live, and fix anything it gets wrong in the source page first.

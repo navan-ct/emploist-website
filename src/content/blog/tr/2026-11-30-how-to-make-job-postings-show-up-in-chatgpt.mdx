@@ -1,0 +1,133 @@
+---
+title: "İş ilanlarının ChatGPT'de görünmesini sağlama"
+description: "Yapılandırılmış veri, iş panosu entegrasyonları, site optimizasyonu, dizinleme ve yapay zekâ arama temelleriyle ChatGPT'de iş ilanı görünürlüğünü artırın."
+pubDate: 2026-11-30
+author: "Mighil Puthukkudy"
+image: ../images/how-to-make-job-postings-show-up-in-chatgpt/cover.webp
+imageAlt: "Ahşap bir masada dizüstü bilgisayarda çalışan biri; yanında defter ve kahve."
+tags: ["Yapay zekâ asistanları", "Kılavuzlar", "ChatGPT", "Kariyer sayfası"]
+---
+
+Adaylar, sizin gibi rolleri kimin açtığını ChatGPT'ye soruyor. Google ve iş panolarını da hâlâ kullanıyorlar. Kendi kariyer sayfanızın bir yapay zekâ arama yanıtında işe yaraması için asistanın onu keşfetmesi, çekmesi ve anlaması gerekir.
+
+Çoğu kariyer sayfası, insanların tıklayarak dolaşması veya LinkedIn ile Indeed'in zaten anladığı bir besleme için kurulmuştur. Bu kurulum her zaman tarayıcı için temiz bir sayfa bırakmaz. Bu kılavuz, küçük bir ekibin kontrol edebildiği parçaları ele alır: web sitesi, JobPosting yapılandırılmış verisi, iş panosu entegrasyonları ve dizinleme sinyalleri. Hiçbiri ChatGPT, Google veya başka bir yapay zekâ arama ürününde liste veya sıra garantisi vermez.
+
+## "Görünmek" aslında ne demek
+
+ChatGPT bir ilanı birkaç yolla öne çıkarabilir:
+
+1. **Arama tarzı yanıtlar**, OpenAI'nin arama tarayıcısı herkese açık bir sayfayı dizine eklediğinde ve model onu atıf olarak kullandığında.
+2. **Kullanıcı kariyer URL'nizi sohbete yapıştırıp** nelerin açık olduğunu sorduğunda.
+3. **Bağlı bir araç** (eklenti veya MCP sunucusu), birinin oturumu altında ATS'inizden ilanları okuduğunda.
+
+Bu yazı (1) ve (2)'ye odaklanır: bir asistanın doğru anlatabileceği herkese açık sayfalar. Emploist'in MCP'siyle ChatGPT'den işe alımı yönetmek ayrı bir yoldur. Ona ihtiyacınız varsa [İK yöneticileri için en iyi ChatGPT eklentileri](/tr/blog/top-chatgpt-plugins-for-hr-managers/) yazısına bakın.
+
+OpenAI, **OAI-SearchBot** adlı bir arama tarayıcısını belgeler. `robots.txt` içinde izin vermek, sitenizin ChatGPT arama özelliklerinde görünmesine olanak tanır. Engellerseniz (veya tüm botları engellerseniz), tarayıcıda sorunsuz görünseler bile o tarayıcı sayfalarınızı dizine eklemez. GPTBot, model eğitimi için ayrı bir ajanıdır; arama görünürlüğü için değildir. Bunları farklı anahtarlar gibi düşünün.
+
+Hiçbir kontrol listesi, ChatGPT'nin yarın şirket adınızı anacağını vaat edemez. Tarama erişimi ve okunabilir içerik sizin kontrol ettiğiniz parçalardır.
+
+## 1. Her ilana kendi URL'sini verin
+
+Asistanlar ve arama motorları, her ilan için kararlı bir adres ister. Ayrıntı yalnızca URL'yi değiştirmeyen bir tıklamadan sonra çıkıyorsa, kariyer dizini tek başına yetmez.
+
+Kaçının:
+
+- Arkalarında gerçek sayfa olmayan `/careers#job-12` gibi yalnızca hash rotaları
+- Yalnızca oturum açılmış bir panoda var olan ilanlar
+- İlanın kendi bağlantısını hiç almadığı sonsuz kaydırma listeleri
+
+Tercih edin:
+
+- `/careers/senior-product-designer/` (veya ATS'inizin herkese açık ilan URL'si)
+- HTML `<title>` içinde ve net bir `h1`'de unvan ve konum
+- Slack'e koyup açmayı anlatmak zorunda kalmadığınız paylaşılabilir bir bağlantı
+
+Kariyer sayfanız, ilan metnini yalnızca JavaScript çalıştıktan sonra yükleyen bir tek sayfa uygulamasıysa, birçok yapay zekâ tarayıcısının boş bir kabuk göreceğini varsayın. Açıklamayı sunucunun gönderdiği HTML'e koyun veya bu rotaları önceden oluşturan bir barındırıcı kullanın.
+
+## 2. İlanı insanın alıntılayacağı gibi yazın
+
+ChatGPT yeniden ifade eder. Belirsiz metin, yanıtta daha da belirsizleşir.
+
+Her ilan sayfasında şunları görünür metinde (yalnızca PDF'te değil) kolayca bulunsun:
+
+- İnsanların gerçekten aradığı unvan
+- Konum, uzaktan veya hibrit kurallar ve önemsiyorsanız saat dilimi
+- Kişinin ilk 90 günde yapacağı iş
+- Zorunlu beceriler ile tercih edilenler
+- Nasıl başvurulacağı (form, e-posta veya harici ATS)
+- İstihdam türü (tam zamanlı, sözleşmeli) ve paylaşabildiğinizde ücret aralığı
+
+Anahtar kelime doldurmaktan kaçının. Aynı rolün üç zayıf kopyasından net bir sayfa daha iyidir.
+
+## 3. JobPosting yapılandırılmış verisi ekleyin
+
+[schema.org JobPosting](https://schema.org/JobPosting), ilan sayfasındaki bir JSON-LD (veya microdata) bloğudur. Google bunu [Google for Jobs](https://developers.google.com/search/docs/appearance/structured-data/job-posting) için belgeler. ChatGPT araması Google gibi "JobPosting zorunlu" bir kural yayınlamaz; eklemek yapay zekâ arama görünürlüğü vaadi değildir. Yine de işaretleme, ayrıştırıcılara unvan, işveren, konum, tarihler ve açıklama gibi net bir olgu seti verir.
+
+Mümkün olduğunda Google'ın istediğiyle eşleşin:
+
+- `title`, `description`, `datePosted`
+- Şirket adınızla `hiringOrganization`
+- `jobLocation` (veya net bir uzaktan sinyal)
+- Rol kapandığında `validThrough`; dolduğunda sayfayı kaldırın veya güncelleyin
+
+Kutlamadan önce Google'ın Rich Results Test'iyle doğrulayın. Bozuk JSON, işaretleme yok demektir.
+
+Emploist kullanıyorsanız, herkese açık ilan sayfaları kendi başlarına bağlanıp okunacak şekilde tasarlanmıştır. Sayfa ile işaretleme hizalı kalsın diye üründeki unvanları ve konumları doğru tutun.
+
+## 4. Tarayıcıların her ilanı bulup dizinlemesine yardım edin
+
+`robots.txt` dosyanızı açıp genel `Disallow: /` kurallarına veya `/careers` engellerine bakın. Özellikle ChatGPT araması için, bu yanıtlarda yer almak istememeniz için bir nedeniniz yoksa **OAI-SearchBot**'a izin verin.
+
+Ayrıca şunları kontrol edin:
+
+- Canlı ilan sayfalarında `noindex` olmamalı
+- HTTPS, yeterince hızlı yanıtlar ve yumuşak 404 boş şablonlar olmamalı
+- İlan URL'lerini listeleyen, yayınladığınızda veya kapattığınızda güncellenen bir XML site haritası
+- Aynı ilanın beş UTM kopyasıyla yarışmaması için canonical etiketleri
+
+Yayınladıktan sonra ilan URL'sini gizli pencerede ve basit bir curl veya "kaynağı görüntüle" kontrolüyle çekin. Açıklamayı oturum açmadan göremiyorsanız, çoğu bot da göremez.
+
+## 5. İş panolarını kullanın, ama onları tek kopyanız yapmayın
+
+Indeed, LinkedIn ve niş panolar hâlâ başvuru gönderir. Birçok ekip aynı ilanı birkaç panoya göndermek için ATS entegrasyonu veya besleme kullanır. Bu sorun değil; unvanların, konumların, kapanış tarihlerinin ve başvuru URL'lerinin her yerde tutarlı kaldığını kontrol edin.
+
+Alan adınızda tek bir **kanonik** herkese açık sayfayı gerçek kaynak olarak tutun. Panolar başvuru URL'si istediğinde o sayfayı (veya oraya inen izlenen bir yönlendirmeyi) gösterin. Tam açıklama yalnızca panoda yaşıyorsa ChatGPT sizi değil panoyu atıf olarak kullanabilir veya onların tarafında ilan bitip sitenizde metin hiç yokken sizi kaçırabilir.
+
+Her açık role bağlanan kısa bir şirket kariyer merkezi, hem insanların hem asistanların tüm listeyi bir yerde görmesine yardım eder.
+
+## 6. Dizini dürüst tutun
+
+Bayat ilanlar güveni çabuk zedeler. Biri "Berlin'de X için kim işe alıyor" diye sorduğunda kapanmış rolünüz hâlâ açık okunuyorsa hem onun hem sizin zamanınızı boşa harcarsınız.
+
+İşleyen alışkanlıklar:
+
+- İşe aldığınız gün rolleri kaldırın veya dolduruldu olarak işaretleyin
+- Bir şey değişince `validThrough` ve site haritası lastmod değerlerini güncelleyin
+- Rolde net bir değişiklik olmadan aynı URL'yi yeni unvanla yeniden yayınlamayın
+- Google için [Indexing API](https://developers.google.com/search/apis/indexing-api/v3/quickstart) iş URL'lerinin yeniden taranmasını hızlandırabilir. ChatGPT arama için eşdeğer bir herkese açık itme API'si sunmaz. Temiz sayfalar ve izin verilen tarayıcılar hâlâ kaldıraçtır.
+
+## Hızlı kontrol listesi
+
+| Kontrol | Neden önemli |
+| --- | --- |
+| İlan başına benzersiz URL | Atıf yapılacak ve yeniden ziyaret edilecek bir şey |
+| Sunucu HTML'inde açıklama | Yapay zekâ arama tarayıcıları çoğu zaman yalnızca istemci tarafı oluşturmayı atlar |
+| Net unvan, konum, başvuru yolu | Doğru yanıtlar, daha az yanlış yeniden ifade |
+| Geçerli JobPosting JSON-LD | Google ve diğer ayrıştırıcılar için yapılandırılmış olgular |
+| OAI-SearchBot'a izin | ChatGPT arama taramasına katılım |
+| Site haritasında ilanlar | Yayınladığınızda veya kapattığınızda keşif |
+| Dolu roller kaldırılmış | Eski yanıtları durdurur |
+| Pano başvuru bağlantıları size dönüyor | Sayfanız canlı kaynak olarak kalır |
+
+## Yapılmaması gerekenler
+
+- Tarayıcıları veya işaretlemeyi açıklayamayan "ChatGPT'de listelenin" paketlerini satın almak
+- Gizli anahtar kelime blokları veya sahte konumlar doldurmak
+- Tek ilan açıklamasını bir lead formu veya oturum açmanın arkasına kilitlemek
+- Google for Jobs uygunluğunun ChatGPT görünürlüğüne eşit olduğunu sanmak (farklı ürünler, farklı botlar)
+
+## Sonraki adım
+
+Açık bir rol seçin. Herkese açık URL'sini özel pencerede açın, tam açıklamanın sayfa kaynağında olduğunu doğrulayın ve JobPosting işaretlemesi eklediyseniz Rich Results Test'i çalıştırın. Ardından `robots.txt` içinde OAI-SearchBot'u kontrol edin.
+
+Her ilanı kendi bağlantısında yayımlayan bir kariyer sayfasına hâlâ ihtiyacınız varsa [ücretsiz Emploist denemesini başlatın](https://app.emploist.com/sign-in) ve rolü oraya koyun. Canlı olduktan sonra ChatGPT'ye o URL'yi sorun ve yanlış anladığı her şeyi önce kaynak sayfada düzeltin.
