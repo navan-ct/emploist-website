@@ -1,0 +1,133 @@
+---
+title: "So erscheinen Stellenanzeigen in ChatGPT"
+description: "So verbessern Sie die Sichtbarkeit Ihrer Stellen in ChatGPT: strukturierte Daten, Jobboards, Website-Optimierung, Indexierung und KI-Suche."
+pubDate: 2026-11-30
+author: "Mighil Puthukkudy"
+image: ../images/how-to-make-job-postings-show-up-in-chatgpt/cover.webp
+imageAlt: "Jemand arbeitet an einem Laptop an einem Holzschreibtisch, daneben Notizbuch und Kaffee."
+tags: ["KI-Assistenten", "Anleitungen", "ChatGPT", "Karriereseite"]
+---
+
+Kandidatinnen und Kandidaten fragen ChatGPT, wer für Rollen wie Ihre einstellt. Sie nutzen weiterhin Google und Jobboards. Damit Ihre eigene Karriereseite in einer KI-Suchantwort nützlich ist, muss ein Assistent sie entdecken, abrufen und verstehen können.
+
+Die meisten Karriereseiten wurden für Menschen gebaut, die herumklicken, oder für einen Feed, den LinkedIn und Indeed schon verstehen. Dieses Setup hinterlässt nicht immer eine saubere Seite für einen Crawler. Diese Anleitung deckt ab, was ein kleines Team steuern kann: die Website, JobPosting-Strukturdaten, Jobboard-Integrationen und Indexierungssignale. Keines davon garantiert eine Listung oder Position in ChatGPT, Google oder einem anderen KI-Suchprodukt.
+
+## Was „erscheinen“ tatsächlich heißt
+
+ChatGPT kann eine Stelle auf mehrere Arten sichtbar machen:
+
+1. **Antworten im Suchstil**, wenn der Such-Crawler von OpenAI eine öffentliche Seite indexiert hat und das Modell sie zitiert.
+2. **Ein Nutzer fügt die URL Ihrer Karriereseite** in den Chat ein und fragt, was offen ist.
+3. **Ein verbundenes Tool** (ein Plugin oder MCP-Server), das Stellen aus Ihrem ATS unter einer Anmeldung liest.
+
+Dieser Beitrag fokussiert auf (1) und (2): öffentliche Seiten, die ein Assistent präzise beschreiben kann. Recruiting aus ChatGPT mit dem MCP von Emploist ist ein anderer Weg. Siehe [Die besten ChatGPT-Plugins für HR-Manager](/de/blog/top-chatgpt-plugins-for-hr-managers/), wenn Sie das brauchen.
+
+OpenAI dokumentiert einen Such-Crawler namens **OAI-SearchBot**. Wenn Sie ihn in `robots.txt` erlauben, kann Ihre Site in den Suchfunktionen von ChatGPT erscheinen. Ihn zu blockieren (oder alle Bots zu blockieren) verhindert, dass dieser Crawler Ihre Seiten indexiert, auch wenn sie im Browser in Ordnung aussehen. GPTBot ist ein separates Agenten-Setup für Modelltraining, nicht für Suchsichtbarkeit. Behandeln Sie sie als unterschiedliche Schalter.
+
+Keine Checkliste kann versprechen, dass ChatGPT Ihr Unternehmen morgen nennt. Crawl-Zugang und lesbarer Inhalt sind die Teile, die Sie kontrollieren.
+
+## 1. Geben Sie jeder Stelle eine eigene URL
+
+Assistenten und Suchmaschinen brauchen eine stabile Adresse pro Anzeige. Ein Karriere-Index allein reicht nicht, wenn der Detailinhalt erst nach einem Klick erscheint, der die URL nie ändert.
+
+Vermeiden Sie:
+
+- Hash-only-Routen wie `/careers#job-12` ohne echte Seite dahinter
+- Stellen, die nur in einem eingeloggten Dashboard existieren
+- Infinite-Scroll-Listen, in denen die Anzeige nie einen eigenen Link bekommt
+
+Bevorzugen Sie:
+
+- `/careers/senior-product-designer/` (oder die öffentliche Stellen-URL Ihres ATS)
+- Titel und Standort im HTML-`<title>` und eine klare `h1`
+- Einen teilbaren Link, den Sie in Slack posten können, ohne zu erklären, wie man ihn öffnet
+
+Wenn Ihre Karriereseite eine Single-Page-App ist, die den Stelltext erst nach JavaScript lädt, gehen Sie davon aus, dass viele KI-Crawler eine leere Hülle sehen. Legen Sie die Beschreibung in das HTML, das der Server sendet, oder nutzen Sie einen Host, der diese Routen vorab rendert.
+
+## 2. Schreiben Sie die Anzeige so, dass ein Mensch sie zitieren würde
+
+ChatGPT paraphrasiert. Vage Texte werden in der Antwort noch vager.
+
+Machen Sie auf jeder Stellenpage diese Punkte im sichtbaren Text leicht findbar (nicht nur in einem PDF):
+
+- Den Jobtitel, nach dem Leute tatsächlich suchen
+- Standort, Remote- oder Hybridregeln und Zeitzone, falls das zählt
+- Was die Person in den ersten 90 Tagen tun wird
+- Muss-Skills vs. Nice-to-haves
+- Wie man sich bewirbt (Formular, E-Mail oder externes ATS)
+- Beschäftigungsart (Vollzeit, Vertrag) und, wenn Sie es teilen können, die Gehaltsspanne
+
+Überspringen Sie Keyword-Stuffing. Eine klare Seite schlägt drei dünne Duplikate derselben Rolle.
+
+## 3. JobPosting-Strukturdaten hinzufügen
+
+[schema.org JobPosting](https://schema.org/JobPosting) ist ein JSON-LD- (oder Microdata-)Block auf der Stellenpage. Google dokumentiert ihn für [Google for Jobs](https://developers.google.com/search/docs/appearance/structured-data/job-posting). Die ChatGPT-Suche veröffentlicht keine „JobPosting erforderlich“-Regel wie Google, deshalb ist das Hinzufügen keine Zusage für KI-Suchsichtbarkeit. Das Markup gibt Parsern aber einen klaren Faktensatz: Titel, Arbeitgeber, Standort, Daten und Beschreibung.
+
+Mindestens sollten Sie erfüllen, was Google verlangt, wenn Sie können:
+
+- `title`, `description`, `datePosted`
+- `hiringOrganization` mit Ihrem Firmennamen
+- `jobLocation` (oder ein klares Remote-Signal)
+- `validThrough`, wenn die Rolle schließt, und entfernen oder aktualisieren Sie die Seite, wenn sie besetzt ist
+
+Validieren Sie mit Googles Rich Results Test, bevor Sie feiern. Kaputtes JSON ist dasselbe wie kein Markup.
+
+Wenn Sie Emploist nutzen, sind öffentliche Stellenpages dafür gedacht, verlinkt und für sich gelesen zu werden. Halten Sie Titel und Standorte im Produkt korrekt, damit Seite und Markup zusammenpassen.
+
+## 4. Helfen Sie Crawlern, jede Stelle zu finden und zu indexieren
+
+Öffnen Sie Ihre `robots.txt` und achten Sie auf pauschale `Disallow: /`-Regeln oder Blocks auf `/careers`. Für die ChatGPT-Suche speziell erlauben Sie **OAI-SearchBot**, es sei denn, Sie haben einen Grund, aus diesen Antworten rauszubleiben.
+
+Prüfen Sie außerdem:
+
+- Kein `noindex` auf live Stellenpages
+- HTTPS, ausreichend schnelle Antworten und keine soft-404-leeren Templates
+- Eine XML-Sitemap, die Stellen-URLs listet und aktualisiert wird, wenn Sie Rollen veröffentlichen oder schließen
+- Canonical-Tags, damit dieselbe Stelle nicht mit fünf UTM-Kopien konkurriert
+
+Nach dem Veröffentlichen: rufen Sie die Stellen-URL in einem Inkognito-Fenster und mit einem einfachen curl oder „Quelltext anzeigen“ ab. Wenn Sie die Beschreibung ohne Login nicht sehen, können die meisten Bots das auch nicht.
+
+## 5. Nutzen Sie Jobboards, ohne sie zur einzigen Kopie zu machen
+
+Indeed, LinkedIn und Nischenboards schicken weiterhin Bewerbungen. Viele Teams nutzen eine ATS-Integration oder einen Feed, um dieselbe Anzeige an mehrere Boards zu schicken. Das ist in Ordnung, aber prüfen Sie, dass Titel, Standorte, Schlussdaten und Bewerbungs-URLs überall konsistent bleiben.
+
+Behalten Sie eine **kanonische** öffentliche Seite auf Ihrer Domain als Quelle der Wahrheit. Wenn Boards eine Bewerbungs-URL verlangen, zeigen Sie auf diese Seite (oder einen getrackten Redirect, der dort landet). Wenn das Board die einzige volle Beschreibung hostet, zitiert ChatGPT möglicherweise das Board statt Sie, oder verpasst Sie, wenn die Listung dort abläuft und Ihre Site den Text nie hatte.
+
+Ein kurzer Unternehmens-Karrierehub, der jede offene Rolle verlinkt, hilft Menschen und Assistenten, die volle Liste an einem Ort zu sehen.
+
+## 6. Halten Sie den Index ehrlich
+
+Veraltete Anzeigen zerstören Vertrauen schnell. Wenn jemand fragt „wer stellt für X in Berlin ein“ und Ihre geschlossene Rolle noch als offen gilt, verschwenden Sie deren Zeit und Ihre.
+
+Gewohnheiten, die helfen:
+
+- Nehmen Sie besetzte Rollen am Tag der Einstellung offline oder markieren Sie sie als besetzt
+- Aktualisieren Sie `validThrough` und den Sitemap-lastmod, wenn sich etwas ändert
+- Vermeiden Sie, dieselbe URL mit neuem Titel neu zu veröffentlichen, ohne klare Änderung der Rolle
+- Für Google kann die [Indexing API](https://developers.google.com/search/apis/indexing-api/v3/quickstart) Recrawls von Stellen-URLs beschleunigen. ChatGPT bietet keine vergleichbare öffentliche Push-API für die Suche. Saubere Seiten und erlaubte Crawler bleiben der Hebel.
+
+## Kurze Checkliste
+
+| Prüfung | Warum es zählt |
+| --- | --- |
+| Eindeutige URL pro Stelle | Etwas zum Zitieren und Wiederbesuchen |
+| Beschreibung im Server-HTML | KI-Suchcrawler überspringen oft client-only Render |
+| Klarer Titel, Standort, Bewerbungspfad | Genaue Antworten, weniger falsche Paraphrasen |
+| JobPosting JSON-LD gültig | Strukturierte Fakten für Google und andere Parser |
+| OAI-SearchBot erlaubt | Opt-in für ChatGPT-Suchcrawling |
+| Sitemap enthält Stellen | Discovery beim Veröffentlichen oder Schließen |
+| Besetzte Rollen entfernt | Stoppt veraltete Antworten |
+| Board-Bewerbungslinks zurück zu Ihnen | Ihre Seite bleibt die live Quelle |
+
+## Was Sie nicht tun sollten
+
+- „In ChatGPT gelistet werden“-Pakete kaufen, die Crawler oder Markup nicht erklären können
+- Versteckte Keyword-Blöcke oder Fake-Standorte stopfen
+- Die einzige Stellenbeschreibung hinter einem Lead-Formular oder Login verstecken
+- Annehmen, dass Google-for-Jobs-Eligibilität ChatGPT-Sichtbarkeit bedeutet (andere Produkte, andere Bots)
+
+## Nächster Schritt
+
+Nehmen Sie eine offene Rolle. Öffnen Sie ihre öffentliche URL in einem privaten Fenster, bestätigen Sie, dass die volle Beschreibung im Seitenquelltext steht, und führen Sie den Rich Results Test aus, wenn Sie JobPosting-Markup hinzugefügt haben. Prüfen Sie dann `robots.txt` auf OAI-SearchBot.
+
+Wenn Sie noch eine Karriereseite brauchen, die jede Stelle auf einem eigenen Link veröffentlicht, [starten Sie eine kostenlose Emploist-Testphase](https://app.emploist.com/sign-in) und posten Sie die Rolle dort. Fragen Sie ChatGPT zu dieser URL, sobald sie live ist, und korrigieren Sie zuerst, was es in der Quellseite falsch hat.

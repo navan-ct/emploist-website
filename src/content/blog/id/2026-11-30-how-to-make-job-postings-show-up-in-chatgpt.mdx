@@ -1,0 +1,133 @@
+---
+title: "Cara membuat lowongan kerja muncul di ChatGPT"
+description: "Cara meningkatkan visibilitas lowongan di ChatGPT dengan structured data, integrasi job board, optimasi situs, indexing, dan dasar pencarian AI."
+pubDate: 2026-11-30
+author: "Mighil Puthukkudy"
+image: ../images/how-to-make-job-postings-show-up-in-chatgpt/cover.webp
+imageAlt: "Seseorang bekerja di laptop di meja kayu, dengan buku catatan dan kopi di dekatnya."
+tags: ["Asisten AI", "Panduan", "ChatGPT", "Halaman karier"]
+---
+
+Kandidat bertanya ke ChatGPT siapa yang sedang merekrut untuk peran seperti milik Anda. Mereka masih memakai Google dan job board juga. Agar halaman karier Anda berguna dalam jawaban pencarian AI, asisten perlu menemukan, mengambil, dan memahami halaman itu.
+
+Sebagian besar halaman karier dibangun untuk orang yang mengklik-klik, atau untuk feed yang sudah dipahami LinkedIn dan Indeed. Setup itu tidak selalu menyisakan halaman bersih untuk crawler. Panduan ini mencakup bagian yang bisa dikontrol tim kecil: situs web, structured data JobPosting, integrasi job board, dan sinyal indexing. Tidak satu pun menjamin listing atau posisi di ChatGPT, Google, atau produk pencarian AI lain.
+
+## Apa arti "muncul" sebenarnya
+
+ChatGPT bisa menampilkan lowongan dengan beberapa cara:
+
+1. **Jawaban bergaya pencarian**, ketika crawler pencarian OpenAI sudah mengindeks halaman publik dan model mengutipnya.
+2. **Pengguna menempel URL karier Anda** ke chat dan bertanya posisi apa yang terbuka.
+3. **Tool yang terhubung** (plugin atau server MCP) yang membaca lowongan dari ATS Anda di bawah login seseorang.
+
+Postingan ini fokus pada (1) dan (2): halaman publik yang bisa digambarkan asisten dengan akurat. Mengelola rekrutmen dari ChatGPT dengan MCP Emploist adalah jalur berbeda. Lihat [Plugin ChatGPT terbaik untuk manajer HR](/id/blog/top-chatgpt-plugins-for-hr-managers/) jika itu yang Anda butuhkan.
+
+OpenAI mendokumentasikan crawler pencarian bernama **OAI-SearchBot**. Mengizinkannya di `robots.txt` membuat situs Anda bisa muncul di fitur pencarian ChatGPT. Memblokirnya (atau memblokir semua bot) mencegah crawler itu mengindeks halaman Anda, meskipun terlihat baik di browser. GPTBot adalah agen terpisah untuk pelatihan model, bukan untuk visibilitas pencarian. Perlakukan keduanya sebagai sakelar yang berbeda.
+
+Tidak ada checklist yang bisa menjamin ChatGPT akan menyebut perusahaan Anda besok. Akses crawl dan konten yang bisa dibaca adalah bagian yang Anda kontrol.
+
+## 1. Beri setiap lowongan URL sendiri
+
+Asisten dan mesin pencari butuh alamat stabil per posting. Indeks karier saja tidak cukup jika detail hanya muncul setelah klik yang tidak pernah mengubah URL.
+
+Hindari:
+
+- Route hanya hash seperti `/careers#job-12` tanpa halaman nyata di baliknya
+- Lowongan yang hanya ada di dalam dashboard yang butuh login
+- Daftar infinite scroll di mana posting tidak pernah mendapat link sendiri
+
+Lebih baik:
+
+- `/careers/senior-product-designer/` (atau URL lowongan publik ATS Anda)
+- Judul dan lokasi di `<title>` HTML dan `h1` yang jelas
+- Link yang bisa dibagikan di Slack tanpa menjelaskan cara membukanya
+
+Jika halaman karier Anda adalah single-page app yang memuat teks lowongan hanya setelah JavaScript berjalan, anggap banyak crawler AI akan melihat cangkang kosong. Taruh deskripsi di HTML yang dikirim server, atau gunakan host yang pre-render route tersebut.
+
+## 2. Tulis posting seperti orang akan mengutipnya
+
+ChatGPT memparafrase. Copy yang samar jadi lebih samar lagi di jawaban.
+
+Di setiap halaman lowongan, buat ini mudah ditemukan di teks yang terlihat (bukan hanya di PDF):
+
+- Judul pekerjaan yang benar-benar dicari orang
+- Lokasi, aturan remote atau hybrid, dan zona waktu jika Anda peduli
+- Apa yang akan dilakukan orang itu di 90 hari pertama
+- Skill wajib vs nice-to-have
+- Cara melamar (form, email, atau ATS eksternal)
+- Jenis pekerjaan (full-time, contract) dan, jika bisa dibagikan, rentang gaji
+
+Lewati keyword stuffing. Satu halaman yang jelas mengalahkan tiga duplikat tipis untuk peran yang sama.
+
+## 3. Tambahkan structured data JobPosting
+
+[schema.org JobPosting](https://schema.org/JobPosting) adalah blok JSON-LD (atau microdata) di halaman lowongan. Google mendokumentasikannya untuk [Google for Jobs](https://developers.google.com/search/docs/appearance/structured-data/job-posting). Pencarian ChatGPT tidak menerbitkan aturan "JobPosting wajib" seperti Google, jadi menambahkannya bukan janji visibilitas pencarian AI. Markup itu tetap memberi parser kumpulan fakta yang jelas: judul, pemberi kerja, lokasi, tanggal, dan deskripsi.
+
+Minimal, sesuaikan dengan yang diminta Google jika bisa:
+
+- `title`, `description`, `datePosted`
+- `hiringOrganization` dengan nama perusahaan Anda
+- `jobLocation` (atau sinyal remote yang jelas)
+- `validThrough` saat peran ditutup, dan hapus atau perbarui halaman saat terisi
+
+Validasi dengan Rich Results Test Google sebelum merayakan. JSON rusak sama saja dengan tanpa markup.
+
+Jika Anda memakai Emploist, halaman lowongan publik dimaksudkan agar bisa dilink dan dibaca sendiri. Jaga agar judul dan lokasi akurat di produk supaya halaman dan markup tetap selaras.
+
+## 4. Bantu crawler menemukan dan mengindeks setiap lowongan
+
+Buka `robots.txt` Anda dan cari aturan `Disallow: /` menyeluruh, atau blokir di `/careers`. Khusus untuk pencarian ChatGPT, izinkan **OAI-SearchBot** kecuali Anda punya alasan untuk tetap keluar dari jawaban itu.
+
+Periksa juga:
+
+- Tidak ada `noindex` di halaman lowongan yang live
+- HTTPS, respons cukup cepat, dan tidak ada soft-404 dengan template kosong
+- Sitemap XML yang mencantumkan URL lowongan, diperbarui saat Anda publikasikan atau tutup peran
+- Tag canonical supaya lowongan yang sama tidak bersaing dengan lima salinan UTM
+
+Setelah publish, buka URL lowongan di jendela incognito dan dengan curl sederhana atau "view source". Jika Anda tidak bisa melihat deskripsi tanpa login, sebagian besar bot juga tidak bisa.
+
+## 5. Pakai job board tanpa menjadikannya satu-satunya salinan
+
+Indeed, LinkedIn, dan board niche masih mengirim pelamar. Banyak tim memakai integrasi ATS atau feed untuk mengirim posting yang sama ke beberapa board. Itu tidak masalah, tapi pastikan judul, lokasi, tanggal penutupan, dan URL apply tetap konsisten di mana-mana.
+
+Simpan satu halaman publik **canonical** di domain Anda sebagai sumber kebenaran. Saat board meminta apply URL, arahkan ke halaman itu (atau redirect terlacak yang mendarat di sana). Jika board menyimpan satu-satunya deskripsi lengkap, ChatGPT mungkin mengutip board alih-alih Anda, atau melewatkan Anda saat listing kedaluwarsa di sisi mereka dan situs Anda tidak pernah punya teksnya.
+
+Hub karier singkat yang menautkan setiap peran terbuka membantu manusia dan asisten melihat seluruh daftar di satu tempat.
+
+## 6. Jaga indeks tetap jujur
+
+Posting basi merusak kepercayaan dengan cepat. Saat seseorang bertanya "siapa yang merekrut untuk X di Berlin" dan peran tertutup Anda masih terbaca terbuka, Anda membuang waktu mereka dan waktu Anda.
+
+Kebiasaan yang membantu:
+
+- Turunkan atau tandai peran yang terisi di hari yang sama Anda merekrut
+- Perbarui `validThrough` dan lastmod sitemap saat ada perubahan
+- Hindari memublikasikan ulang URL yang sama dengan judul baru tanpa perubahan jelas pada peran
+- Untuk Google, [Indexing API](https://developers.google.com/search/apis/indexing-api/v3/quickstart) bisa mempercepat recrawl URL lowongan. ChatGPT tidak menawarkan API push publik setara untuk pencarian. Halaman bersih dan crawler yang diizinkan tetap menjadi tuasnya.
+
+## Checklist cepat
+
+| Cek | Mengapa penting |
+| --- | --- |
+| URL unik per lowongan | Sesuatu untuk dikutip dan dikunjungi lagi |
+| Deskripsi di HTML server | Crawler pencarian AI sering melewatkan render hanya client |
+| Judul, lokasi, jalur apply yang jelas | Jawaban akurat, lebih sedikit parafrase salah |
+| JobPosting JSON-LD valid | Fakta terstruktur untuk Google dan parser lain |
+| OAI-SearchBot diizinkan | Opt-in untuk crawling pencarian ChatGPT |
+| Sitemap mencakup lowongan | Discovery saat Anda publish atau tutup |
+| Peran terisi dihapus | Menghentikan jawaban usang |
+| Link apply board kembali ke Anda | Halaman Anda tetap sumber yang live |
+
+## Yang tidak boleh dilakukan
+
+- Membeli paket "agar masuk daftar ChatGPT" yang tidak bisa menjelaskan crawler atau markup
+- Menyisipkan blok keyword tersembunyi atau lokasi palsu
+- Mengunci satu-satunya deskripsi lowongan di belakang form lead atau login
+- Menganggap kelayakan Google for Jobs sama dengan visibilitas ChatGPT (produk berbeda, bot berbeda)
+
+## Langkah berikutnya
+
+Pilih satu peran terbuka. Buka URL publiknya di jendela privat, pastikan deskripsi lengkap ada di source halaman, dan jalankan Rich Results Test jika Anda menambahkan markup JobPosting. Lalu periksa `robots.txt` untuk OAI-SearchBot.
+
+Jika Anda masih butuh halaman karier yang memublikasikan setiap lowongan di link sendiri, [mulai uji coba gratis Emploist](https://app.emploist.com/sign-in) dan posting peran di sana. Tanya ChatGPT tentang URL itu setelah live, dan perbaiki dulu apa yang salah di halaman sumber.
