@@ -49,16 +49,18 @@ const t = messages.hero;
 
   /* On phones the whole window is too small to read, so zoom in on the
      ranked list, from its left edge to the match chips, and leave the
-     sidebar out of view. */
+     sidebar and the bar at the top out of view. */
   @media (width < 40rem) {
+    /* Shorter than the window at every width, so the box still crops it. */
     .hero-stage {
-      height: 26rem;
+      height: min(26rem, 103vw - 1.25rem);
     }
 
     :global(.hero-shot img) {
-      width: 162%;
+      width: 158%;
       max-width: none;
-      margin-left: -36%;
+      margin-top: -10.5%;
+      margin-left: -32.9%;
     }
   }
 </style>

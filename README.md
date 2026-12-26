@@ -220,6 +220,11 @@ Each shot is taken at 2x in the app's light theme, except `careers-code`, which
 is taken in the dark theme for the dark "Design in code" section. The site
 itself is light only.
 
+The app's panels have rounded corners and the site's frames are square, so the
+script squares off a panel's corners before cropping to it. The `comments`
+shot's conversation is written in the script (`CONVERSATION`), since the sample
+data's comments are picked at random; it isn't saved in the app.
+
 After changing the match screenshot, the panel texture, or the headline,
 redraw the link preview image with `node scripts/og-image.mjs`.
 

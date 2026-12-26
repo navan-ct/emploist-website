@@ -147,6 +147,17 @@ async function around(page, locators, padding = 0) {
   };
 }
 
+/**
+ * Squares off a panel's rounded corners. The website's frames are square, so
+ * a crop along a rounded panel's edge would show what's behind it (e.g. a
+ * dialog's dark backdrop) in the frame's corners.
+ */
+async function square(locator) {
+  await locator.evaluate((element) => {
+    element.style.borderRadius = "0";
+  });
+}
+
 async function openFirstApplication(page, jobId) {
   await page.goto(`${APP_URL}/jobs/${jobId}`);
   await settle(page);
@@ -160,7 +171,39 @@ function formRow(page, title) {
   return page
     .getByText(title, { exact: true })
     .first()
-    .locator("xpath=ancestor::div[contains(@class,'relative') and contains(@class,'border')][1]");
+    .locator("xpath=ancestor::div[contains(@class,'rounded-xl')][1]");
+}
+
+/**
+ * The comments in the comments shot, one per teammate. The sample data picks
+ * its comments at random, so they don't always add up to a conversation. Only
+ * the shot shows these: the app's data stays as it is.
+ */
+const CONVERSATION = [
+  { name: "Alex Morgan", body: "Loved the case studies. Clear thinking, and the details are all there." },
+  { name: "Jordan Lee", body: "They've led design for a product like ours before, which is a big plus." },
+  { name: "Sam Rivera", body: "Same here. I'd like to meet them in a phone screen." },
+];
+
+/** Shows CONVERSATION as the application's comments, in this page only. */
+async function showConversation(page) {
+  // The application, and its timeline, which the app checks for new comments.
+  await page.route(/\/api\/applications\/[^/?]+(\/timeline)?(\?.*)?$/, async (route) => {
+    const response = await route.fetch();
+    const data = await response.json();
+    const { members } = await (await page.request.get(`${APP_URL}/api/members`)).json();
+    const comments = data.timeline?.filter((item) => item.kind === "comment") ?? [];
+    for (const [index, { name, body }] of CONVERSATION.entries()) {
+      const { userId } = members.find((member) => member.name === name);
+      if (comments[index]) Object.assign(comments[index], { body, author: { ...comments[index].author, userId, name } });
+    }
+    await route.fulfill({ response, json: data });
+  });
+}
+
+/** The email preview's box: the subject, and the email under it. */
+function emailPreview(page) {
+  return page.locator("iframe[title='Preview of the email']").locator("xpath=../..");
 }
 
 /** Opens the Interviewing stage's email panel and waits for its preview. */
@@ -199,16 +242,21 @@ const shots = (jobId) => [
     // Short enough that the comments sit right above the new one.
     viewport: { width: 1280, height: 712 },
     prepare: async (page) => {
+      await showConversation(page);
       await openFirstApplication(page, jobId);
+      await square(page.getByRole("dialog"));
       // Start a comment that mentions a teammate, so the suggestions show.
       await page.locator(".tiptap[contenteditable=true]").last().click();
       await page.keyboard.type("Strong portfolio. What do you think, @Pri", { delay: 20 });
       await page.getByRole("option", { name: /Priya Shah/ }).waitFor();
+      // The suggestions would cover half of the hint under the comment.
+      await page.getByText(/Enter to comment/).evaluate((hint) => {
+        hint.style.visibility = "hidden";
+      });
       await settle(page);
     },
     clip: (page) =>
-      // The Comments column, from its gray title bar ("Comments 3") down,
-      // without the line on its left.
+      // The Comments column, without the line on its left.
       around(page, [page.getByRole("heading", { name: /^Comments\b/ }).locator("xpath=..")], -1),
   },
   {
@@ -247,9 +295,12 @@ const shots = (jobId) => [
     name: "stage-email-preview",
     url: `${APP_URL}/jobs/${jobId}/stages`,
     viewport: { width: 1440, height: 1500 },
-    prepare: openStageEmail,
+    prepare: async (page) => {
+      await openStageEmail(page);
+      await square(emailPreview(page));
+    },
     // Inside the preview's border.
-    clip: (page) => around(page, [page.locator("iframe[title='Preview of the email']").locator("xpath=../..")], -1),
+    clip: (page) => around(page, [emailPreview(page)], -1),
   },
   {
     name: "careers-code",
@@ -499,12 +550,10 @@ async function postShots(storageState) {
     await menu.waitFor();
     await settle(page);
     const box = await menu.boundingBox();
-    await shot("editor-menu", {
-      x: EDITOR.width - 640,
-      y: 0,
-      width: 640,
-      height: box.y + box.height + 24,
-    });
+    // From the preview's left edge, so nothing in it is cut in half. Its
+    // toolbar starts 16 points in, with a line on its left.
+    const left = (await page.getByRole("button", { name: "Go to page" }).boundingBox()).x - 15;
+    await shot("editor-menu", { x: left, y: 0, width: EDITOR.width - left, height: box.y + box.height + 24 });
     // The toolbar sits close to the page's top and right edges, so the
     // post's rounded frame would crowd it: give it room there.
     await extendEdges(new URL("editor-menu.png", POST_DIR), { top: 14, right: 12 });
@@ -720,13 +769,15 @@ async function mcpPostShots(storageState, jobId) {
 }
 
 /**
- * One group of Settings → General, by its title ("MCP"): the gray title
- * cell and its settings, switch included. Inside the card's borders and
- * under the line between groups, so the website's frame stands in for them.
+ * One group of Settings → General, by its title ("MCP"): the title and its
+ * settings, switch included. Inside the card's borders and under the line
+ * between groups, so the website's frame stands in for them.
  */
 async function settingsGroup(page, title) {
   const group = page.getByRole("heading", { name: title, exact: true }).locator("xpath=..");
   await group.scrollIntoViewIfNeeded();
+  // The first and last groups reach into the card's rounded corners.
+  await square(group.locator("xpath=ancestor::*[contains(@class,'rounded')][1]"));
   await settle(page);
   const box = await around(page, [group]);
   const line = await group.evaluate((element) => Number.parseFloat(getComputedStyle(element).borderTopWidth) || 0);
@@ -737,6 +788,7 @@ async function settingsGroup(page, title) {
 async function openDialog(page) {
   const dialog = page.getByRole("dialog").or(page.getByRole("alertdialog")).first();
   await dialog.waitFor();
+  await square(dialog);
   await settle(page);
   return around(page, [dialog], -1);
 }
